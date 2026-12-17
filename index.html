@@ -6,55 +6,38 @@
   <title>Al Makthab App</title>
   <meta name="theme-color" content="#1e3a8a" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon.png" />
-  
-  <!-- Tailwind CSS & FontAwesome Icons -->
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
-
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif;
-      background-color: #f1f5f9;
-      -webkit-tap-highlight-color: transparent;
-    }
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif; background-color: #f1f5f9; -webkit-tap-highlight-color: transparent; }
     .card-press:active { transform: scale(0.97); transition: transform 0.1s; }
   </style>
 </head>
 <body class="text-slate-800 pb-24">
-
-  <!-- Top App Header -->
   <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white sticky top-0 z-30 shadow-lg rounded-b-3xl">
     <div class="max-w-lg mx-auto px-5 pt-5 pb-6">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="icon.png" alt="Logo" class="w-11 h-11 rounded-2xl bg-white p-1 shadow-md object-cover">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Logo" class="w-11 h-11 rounded-2xl bg-white p-1 shadow-md object-cover">
           <div>
             <h1 class="text-xl font-extrabold tracking-tight">Al Makthab App</h1>
             <p class="text-xs text-blue-200 font-medium">www.almakthab.blogspot.com</p>
           </div>
         </div>
-        
-        <!-- Install App Button -->
-        <button id="installBtn" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-full shadow-md flex items-center gap-1.5 animate-bounce">
+        <button id="installBtn" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-full shadow-md flex items-center gap-1.5">
           <i class="fa-solid fa-download"></i> Install App
         </button>
       </div>
-
-      <!-- Search Box -->
       <div class="mt-4 relative">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-blue-300 text-sm"></i>
-        <input type="text" id="searchInput" onkeyup="filterLinks()" placeholder="Search exams, quiz, results..." 
-          class="w-full bg-white/15 text-white placeholder-blue-200 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white/25 transition">
+        <input type="text" id="searchInput" onkeyup="filterLinks()" placeholder="Search exams, quiz, results..." class="w-full bg-white/15 text-white placeholder-blue-200 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-white/20 focus:outline-none focus:bg-white/25 transition">
       </div>
     </div>
   </header>
 
-  <!-- Main Content Area -->
   <main class="max-w-lg mx-auto px-4 mt-5">
-    
-    <!-- Back to Dashboard Bar -->
     <div id="subPageHeader" class="hidden mb-4 flex items-center justify-between bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
       <button onclick="showDashboard()" class="flex items-center gap-2 text-blue-700 font-bold text-sm">
         <i class="fa-solid fa-arrow-left bg-blue-100 p-2 rounded-xl"></i>
@@ -63,104 +46,49 @@
       <h2 id="activePageTitle" class="font-extrabold text-slate-800 text-base">Page Title</h2>
     </div>
 
-    <!-- Loading Skeleton -->
     <div id="loader" class="text-center py-16">
       <i class="fa-solid fa-circle-notch fa-spin text-3xl text-blue-700"></i>
       <p class="text-sm text-slate-500 mt-2 font-semibold">Loading Al Makthab Resources...</p>
     </div>
 
-    <!-- Setup Warning if SCRIPT_URL is not replaced -->
-    <div id="setupAlert" class="hidden bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-2xl mb-4 text-xs leading-relaxed">
-      <p class="font-bold text-sm mb-1"><i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Setup Required:</p>
-      നിങ്ങളുടെ Google Apps Script Web App URL ഇതുവരെ <code>index.html</code> ഫയലിൽ നൽകിയിട്ടില്ല. <code>SCRIPT_URL</code> എന്ന ഭാഗത്ത് നിങ്ങളുടെ Web App URL നൽകിയാൽ Google Sheet-ലെ ഡാറ്റ തത്സമയം ലഭിക്കും. (ഇപ്പോൾ സാമ്പിൾ ഡാറ്റയാണ് കാണിക്കുന്നത്).
-    </div>
-
-    <!-- Dashboard Pages Grid -->
     <section id="dashboardView" class="hidden">
       <div class="flex items-center justify-between mb-3 px-1">
         <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Categories / Pages</h2>
         <span id="pageCount" class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">0</span>
       </div>
-      
       <div id="pagesGrid" class="grid grid-cols-2 gap-3.5"></div>
-
-      <!-- Featured / Quick Links on Dashboard -->
       <div class="mt-6">
         <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3 px-1">Quick Access Links</h2>
         <div id="featuredLinks" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- Selected Page Links List -->
     <section id="linksView" class="hidden space-y-3"></section>
-
   </main>
 
-  <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-30">
     <div class="max-w-lg mx-auto flex justify-around py-2.5">
       <button onclick="showDashboard()" class="flex flex-col items-center text-blue-700 font-bold text-xs gap-1">
-        <i class="fa-solid fa-house text-lg"></i>
-        <span>Dashboard</span>
+        <i class="fa-solid fa-house text-lg"></i><span>Dashboard</span>
       </button>
       <button onclick="openPage('old_questions')" class="flex flex-col items-center text-slate-500 hover:text-blue-700 font-semibold text-xs gap-1">
-        <i class="fa-solid fa-book-open text-lg"></i>
-        <span>Questions</span>
+        <i class="fa-solid fa-book-open text-lg"></i><span>Questions</span>
       </button>
       <button onclick="openPage('quiz')" class="flex flex-col items-center text-slate-500 hover:text-blue-700 font-semibold text-xs gap-1">
-        <i class="fa-solid fa-trophy text-lg"></i>
-        <span>Quiz</span>
+        <i class="fa-solid fa-trophy text-lg"></i><span>Quiz</span>
       </button>
       <button onclick="shareApp()" class="flex flex-col items-center text-emerald-600 font-semibold text-xs gap-1">
-        <i class="fa-brands fa-whatsapp text-lg"></i>
-        <span>Share App</span>
+        <i class="fa-brands fa-whatsapp text-lg"></i><span>Share App</span>
       </button>
     </div>
   </nav>
 
   <script>
-    // നിങ്ങളുടെ Google Apps Script Web App URL താഴെ നൽകുക
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCKBA54E3GhoqcorFAS4sf3yQiduw-Jf8gB1oEdwr-2JV52SMtfINZUkeAi3EjlWHKAQ/exec";
-
-    // Fallback data from Al Makthab App DB.xlsx
-    const FALLBACK_DATA = {
-      pages: [
-        { id: "home", title: "Main Portal", icon: "fa-solid fa-globe", color: "#1e40af" },
-        { id: "old_questions", title: "Old Questions", icon: "fa-solid fa-book-open", color: "#047857" },
-        { id: "results", title: "Exam Result", icon: "fa-solid fa-award", color: "#b45309" },
-        { id: "quiz", title: "Online Quiz", icon: "fa-solid fa-lightbulb", color: "#6d28d9" }
-      ],
-      links: [
-        { pageId: "home", title: "Al Makthab Blog", subtitle: "Official Educational Portal", url: "https://www.almakthab.blogspot.com", icon: "fa-solid fa-newspaper", badge: "OFFICIAL" },
-        { pageId: "quiz", title: "Arabic Day Online Quiz", subtitle: "Participate & Download Certificate", url: "https://www.almakthab.blogspot.com", icon: "fa-solid fa-star", badge: "NEW" },
-        { pageId: "results", title: "Exam Results", subtitle: "Check Latest Kerala Exam Results", url: "https://results.kite.kerala.gov.in", icon: "fa-solid fa-graduation-cap", badge: "CHECK" },
-        { pageId: "old_questions", title: "1st Term Exam", subtitle: "LP, UP, HS, HSS Question Papers", url: "https://almakthab.blogspot.com/p/oldquestionpaper.html", icon: "fa-solid fa-file-lines", badge: "" },
-        { pageId: "old_questions", title: "2nd Term Exam", subtitle: "LP, UP, HS, HSS Question Papers", url: "https://almakthab.blogspot.com/p/oldquestionpaper.html", icon: "fa-solid fa-file-pdf", badge: "NEW" },
-        { pageId: "old_questions", title: "Annual Exam", subtitle: "LP, UP, HS, HSS Question Papers", url: "https://almakthab.blogspot.com/p/oldquestionpaper.html", icon: "fa-solid fa-book", badge: "" },
-        { pageId: "old_questions", title: "LSS Exam", subtitle: "CM Kids Scholarship (LP) Exam Questions", url: "https://almakthab.blogspot.com/p/oldquestionpaper.html", icon: "fa-solid fa-child-reaching", badge: "" },
-        { pageId: "old_questions", title: "USS Exam", subtitle: "CM Kids Scholarship (UP) Exam Questions", url: "https://almakthab.blogspot.com/p/oldquestionpaper.html", icon: "fa-solid fa-user-graduate", badge: "" },
-        { pageId: "old_questions", title: "NMMS Exam", subtitle: "Class 8 Scholarship Exam Questions", url: "https://almakthab.blogspot.com/p/oldquestionpaper.html", icon: "fa-solid fa-medal", badge: "" }
-      ]
-    };
-
     let appData = { pages: [], links: [] };
     let currentPageId = null;
 
-    function normalizeUrl(rawUrl) {
-      if (!rawUrl || rawUrl === "#") return "#";
-      const trimmed = String(rawUrl).trim();
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return "https://" + trimmed;
-    }
-
     async function initApp() {
-      if (!SCRIPT_URL || SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
-        document.getElementById("setupAlert").classList.remove("hidden");
-        appData = FALLBACK_DATA;
-        renderDashboard();
-        return;
-      }
-
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
@@ -168,17 +96,11 @@
           appData = data;
           localStorage.setItem("almakthab_cache", JSON.stringify(data));
           renderDashboard();
-        } else {
-          throw new Error("Invalid response");
         }
       } catch (err) {
         const cached = localStorage.getItem("almakthab_cache");
-        if (cached) {
-          appData = JSON.parse(cached);
-        } else {
-          appData = FALLBACK_DATA;
-        }
-        renderDashboard();
+        if (cached) { appData = JSON.parse(cached); renderDashboard(); }
+        else { document.getElementById("loader").innerHTML = '<p class="text-red-600 font-bold">Connection Error. Please check internet.</p>'; }
       }
     }
 
@@ -188,133 +110,65 @@
       document.getElementById("linksView").classList.add("hidden");
       document.getElementById("subPageHeader").classList.add("hidden");
       currentPageId = null;
-
       const grid = document.getElementById("pagesGrid");
       grid.innerHTML = "";
-      document.getElementById("pageCount").innerText = `${appData.pages.length} Pages`;
-
+      document.getElementById("pageCount").innerText = appData.pages.length + " Pages";
       appData.pages.forEach(page => {
         const count = appData.links.filter(l => l.pageId === page.id).length;
-        grid.innerHTML += `
-          <div onclick="openPage('${page.id}')" class="card-press cursor-pointer bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-sm mb-3" style="background-color: ${page.color}">
-              <i class="${page.icon}"></i>
-            </div>
-            <div>
-              <h3 class="font-bold text-slate-800 text-base leading-snug">${page.title}</h3>
-              <p class="text-xs text-slate-400 font-semibold mt-0.5">${count} Links</p>
-            </div>
-          </div>
-        `;
+        grid.innerHTML += '<div onclick="openPage(\'' + page.id + '\')" class="card-press cursor-pointer bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition"><div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-sm mb-3" style="background-color: ' + page.color + '"><i class="' + page.icon + '"></i></div><div><h3 class="font-bold text-slate-800 text-base leading-snug">' + page.title + '</h3><p class="text-xs text-slate-400 font-semibold mt-0.5">' + count + ' Links</p></div></div>';
       });
-
       const featured = document.getElementById("featuredLinks");
       featured.innerHTML = "";
-      appData.links.slice(0, 4).forEach(link => {
-        featured.innerHTML += createLinkCard(link);
-      });
+      appData.links.slice(0, 4).forEach(link => { featured.innerHTML += createLinkCard(link); });
     }
 
     function openPage(pageId) {
       const page = appData.pages.find(p => p.id === pageId);
       if (!page) return;
-
       currentPageId = pageId;
       document.getElementById("dashboardView").classList.add("hidden");
       document.getElementById("linksView").classList.remove("hidden");
       document.getElementById("subPageHeader").classList.remove("hidden");
       document.getElementById("activePageTitle").innerText = page.title;
-
-      const pageLinks = appData.links.filter(l => l.pageId === pageId);
-      renderLinksList(pageLinks);
+      renderLinksList(appData.links.filter(l => l.pageId === pageId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function showDashboard() {
-      document.getElementById("searchInput").value = "";
-      renderDashboard();
-    }
+    function showDashboard() { document.getElementById("searchInput").value = ""; renderDashboard(); }
 
     function renderLinksList(list) {
       const container = document.getElementById("linksView");
-      container.innerHTML = "";
-      if (list.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-400 font-semibold">No links added yet.</div>`;
-        return;
-      }
-      list.forEach(link => {
-        container.innerHTML += createLinkCard(link);
-      });
+      container.innerHTML = list.length === 0 ? '<div class="text-center py-10 text-slate-400 font-semibold">No links added yet.</div>' : "";
+      list.forEach(link => { container.innerHTML += createLinkCard(link); });
     }
 
     function createLinkCard(link) {
-      const safeUrl = normalizeUrl(link.url);
-      const badgeHtml = link.badge 
-        ? `<span class="text-[10px] font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full uppercase">${link.badge}</span>` 
-        : "";
-      return `
-        <a href="${safeUrl}" target="_blank" class="card-press block bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:border-blue-300 transition">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0">
-              <i class="${link.icon}"></i>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <h4 class="font-bold text-slate-800 text-sm truncate">${link.title}</h4>
-                ${badgeHtml}
-              </div>
-              <p class="text-xs text-slate-500 truncate mt-0.5">${link.subtitle}</p>
-            </div>
-            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
-          </div>
-        </a>
-      `;
+      const badgeHtml = link.badge ? '<span class="text-[10px] font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full uppercase">' + link.badge + '</span>' : "";
+      return '<a href="' + link.url + '" target="_blank" class="card-press block bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:border-blue-300 transition"><div class="flex items-center gap-3.5"><div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shrink-0"><i class="' + link.icon + '"></i></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><h4 class="font-bold text-slate-800 text-sm truncate">' + link.title + '</h4>' + badgeHtml + '</div><p class="text-xs text-slate-500 truncate mt-0.5">' + link.subtitle + '</p></div><i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i></div></a>';
     }
 
     function filterLinks() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      if (!q) {
-        currentPageId ? openPage(currentPageId) : renderDashboard();
-        return;
-      }
+      if (!q) { currentPageId ? openPage(currentPageId) : renderDashboard(); return; }
       document.getElementById("dashboardView").classList.add("hidden");
       document.getElementById("linksView").classList.remove("hidden");
       document.getElementById("subPageHeader").classList.remove("hidden");
       document.getElementById("activePageTitle").innerText = "Search Results";
-
-      const filtered = appData.links.filter(l => 
-        l.title.toLowerCase().includes(q) || l.subtitle.toLowerCase().includes(q)
-      );
-      renderLinksList(filtered);
+      renderLinksList(appData.links.filter(l => l.title.toLowerCase().includes(q) || l.subtitle.toLowerCase().includes(q)));
     }
 
     function shareApp() {
-      const text = `📲 *Al Makthab App* - Exam Results, Old Question Papers & Online Quiz എന്നിവയ്ക്കായി ഈ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യൂ:\n${window.location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+      const text = "📲 *Al Makthab App* - School Related News, Govt. Orders,  Exam Results, Old Question Papers, etc. എന്നിവയ്ക്കായി ഈ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യൂ:\n" + window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     }
 
-    // PWA Install Prompt
     let deferredPrompt;
     const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.classList.remove('hidden');
-    });
-
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.classList.remove('hidden'); });
     installBtn.addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') installBtn.classList.add('hidden');
-        deferredPrompt = null;
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; if (outcome === 'accepted') installBtn.classList.add('hidden'); deferredPrompt = null; }
     });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
     initApp();
   </script>
 </body>
